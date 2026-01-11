@@ -76,7 +76,7 @@ A TDD-first automated A/B testing platform with PostHog integration.
 ### Installation
 
 ```bash
-cd /home/demery/ab-testing-platform
+cd ab-testing-platform
 npm install
 ```
 
@@ -104,11 +104,37 @@ npm run test:coverage
 
 ### Development Server
 
+#### Local Development
 ```bash
 npm run dev
 ```
 
 Server runs on http://localhost:3000
+
+#### Server Setup with Tailscale (Colby Server)
+
+When running on a remote server accessed via Tailscale, you need to bind the server to the Tailscale network interface so you can access it from your browser:
+
+1. **Find your Tailscale IP address:**
+   ```bash
+   tailscale ip -4
+   ```
+   This will return something like `100.x.x.x`
+
+2. **Start the server bound to all interfaces:**
+   ```bash
+   # Modify server/index.js to bind to 0.0.0.0 instead of localhost
+   # Or use environment variable:
+   HOST=0.0.0.0 npm run dev
+   ```
+
+3. **Access from your browser:**
+   ```
+   http://100.x.x.x:3000
+   ```
+   Replace `100.x.x.x` with your actual Tailscale IP address
+
+**Important:** On the Colby server, **DO NOT use `localhost:3000`** - you must use the Tailscale IP address to access the application from your browser.
 
 ## API Endpoints
 
